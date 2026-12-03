@@ -10,7 +10,7 @@ router.get("/:id", autenticar, async (req, res) => {
     "SELECT * FROM encomendas WHERE id = " + req.params.id
   );
 
-  if (linhas.length === 0) {
+  if (linhas.length === 0 || linhas[0].utilizadorId !== req.utilizador.sub) {
     return res.status(404).json({ erro: "não encontrada" });
   }
 
