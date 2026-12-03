@@ -15,10 +15,14 @@ const encomendas = [
   { id: 103, utilizadorId: 2, total: 310.0, estado: "paga" },
 ];
 
-function query(sql) {
+function query(sql, params = []) {
   console.log("[SQL]", sql);
 
-  const idPedido = (sql.match(/id\s*=\s*'?(\d+)'?/) || [])[1];
+  const idParametro = /id\s*=\s*\?/i.test(sql) ? params[0] : undefined;
+  const idPedido =
+    idParametro === undefined
+      ? (sql.match(/id\s*=\s*'?(\d+)'?/) || [])[1]
+      : String(idParametro);
   const tabela = sql.includes("encomendas") ? encomendas : utilizadores;
 
   if (idPedido) {
