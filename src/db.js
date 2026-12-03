@@ -15,19 +15,18 @@ const encomendas = [
   { id: 103, utilizadorId: 2, total: 310.0, estado: "paga" },
 ];
 
-function query(sql, parametros = []) {
+function query(sql, params = []) {
   console.log("[SQL]", sql);
 
-  const idPedido = /WHERE\s+id\s*=\s*\?/i.test(sql)
-    ? parametros[0]
-    : undefined;
-  const tabela = sql.includes("encomendas") ? encomendas : utilizadores;
-
-  if (idPedido !== undefined) {
+  if (/WHERE\s+id\s*=\s*\?/i.test(sql)) {
+    const [idPedido] = params;
+    const tabela = sql.includes("encomendas") ? encomendas : utilizadores;
     return Promise.resolve(
       tabela.filter((r) => String(r.id) === String(idPedido))
     );
   }
+
+  const tabela = sql.includes("encomendas") ? encomendas : utilizadores;
   return Promise.resolve(tabela);
 }
 
