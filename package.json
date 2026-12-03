@@ -10,6 +10,7 @@
     "start:local": "node --env-file=.env src/server.js"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "express": "^4.18.2",
     "jsonwebtoken": "^9.0.2"
   }
