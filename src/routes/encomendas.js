@@ -4,17 +4,30 @@ const { autenticar } = require("../autenticacao");
 
 const router = express.Router();
 
+function validarId(req, res, next) {
+  const { id } = req.params;
+  if (!/^[1-9]\d*$/.test(id) || !Number.isSafeInteger(Number(id))) {
+    return res.status(400).json({ erro: "ID inválido" });
+  }
+  req.encomendaId = Number(id);
+  return next();
+}
+
 // Devolve uma encomenda pelo seu identificador.
-router.get("/:id", autenticar, async (req, res) => {
+router.get("/:id", validarId, autenticar, async (req, res) => {
   const linhas = await db.query(
-    "SELECT * FROM encomendas WHERE id = " + req.params.id
+    "SELECT * FROM encomendas WHERE id = ?",
+    [req.encomendaId]
+  );
+  const encomenda = linhas.find(
+    (linha) => linha.utilizadorId === req.utilizador.sub
   );
 
-  if (linhas.length === 0) {
+  if (!encomenda) {
     return res.status(404).json({ erro: "não encontrada" });
   }
 
-  res.json(linhas[0]);
+  res.json(encomenda);
 });
 
 // Lista as encomendas do utilizador autenticado.

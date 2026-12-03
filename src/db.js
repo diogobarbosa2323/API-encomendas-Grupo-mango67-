@@ -15,16 +15,24 @@ const encomendas = [
   { id: 103, utilizadorId: 2, total: 310.0, estado: "paga" },
 ];
 
-function query(sql) {
+function query(sql, params = []) {
   console.log("[SQL]", sql);
 
-  const idPedido = (sql.match(/id\s*=\s*'?(\d+)'?/) || [])[1];
-  const tabela = sql.includes("encomendas") ? encomendas : utilizadores;
+  const tabela = /\bFROM\s+encomendas\b/i.test(sql) ? encomendas : utilizadores;
+  const idParametrizado = /\bWHERE\s+id\s*=\s*\?/i.test(sql);
+  const emailParametrizado = /\bWHERE\s+email\s*=\s*\?/i.test(sql);
 
-  if (idPedido) {
-    return Promise.resolve(tabela.filter((r) => String(r.id) === idPedido));
+  if (idParametrizado) {
+    return Promise.resolve(tabela.filter((r) => r.id === params[0]));
+  }
+  if (emailParametrizado) {
+    return Promise.resolve(tabela.filter((r) => r.email === params[0]));
   }
   return Promise.resolve(tabela);
 }
 
-module.exports = { query };
+function utilizadorPorId(id) {
+  return utilizadores.find((utilizador) => utilizador.id === id);
+}
+
+module.exports = { query, utilizadorPorId };
