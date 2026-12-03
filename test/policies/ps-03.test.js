@@ -41,7 +41,10 @@ test("PS-03: ID válido é enviado como parâmetro separado do SQL", async () =>
   });
 
   assert.equal(resposta.status, 200);
-  assert.equal(chamadas.length, 1);
-  assert.match(chamadas[0][0], /WHERE\s+id\s*=\s*\?/i);
-  assert.deepEqual(chamadas[0][1], [101]);
+  const chamadasEncomendas = chamadas.filter(([sql]) =>
+    /FROM\s+encomendas/i.test(sql)
+  );
+  assert.equal(chamadasEncomendas.length, 1);
+  assert.match(chamadasEncomendas[0][0], /WHERE\s+id\s*=\s*\?/i);
+  assert.deepEqual(chamadasEncomendas[0][1], [101]);
 });

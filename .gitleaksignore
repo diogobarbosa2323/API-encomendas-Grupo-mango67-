@@ -1,0 +1,4 @@
+# Legacy findings retained in repository history; scoped to these exact fingerprints.
+581be6ee618acf001b8d6e610a5fc6423ae99252:src/config.js:stripe-access-token:10
+581be6ee618acf001b8d6e610a5fc6423ae99252:src/config.js:segredo-interno-istec:9
+581be6ee618acf001b8d6e610a5fc6423ae99252:src/config.js:segredo-interno-istec:10

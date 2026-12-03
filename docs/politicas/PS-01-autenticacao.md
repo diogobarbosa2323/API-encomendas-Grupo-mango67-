@@ -2,7 +2,7 @@
 
 **Grupo:** mango67 · **Versão:** 0.1 · **Data:** 2026-10-31
 
-**Estado:** proposta documentada; implementação e testes específicos pendentes.
+**Estado:** implementada e coberta por testes específicos.
 
 ## Âmbito
 
@@ -28,11 +28,11 @@ Os testes devem usar contas de teste com hashes válidos e comparar o código HT
 
 ## Verificação automática
 
-O job **PS-01 — Autenticação** em [`.github/workflows/seguranca.yml`](../../.github/workflows/seguranca.yml) executa `npm test -- --test-name-pattern="PS-01"`. Os testes em [`test/policies/ps-01.test.js`](../../test/policies/ps-01.test.js) verificam a rejeição de logins sem palavra-passe e a resposta genérica para email inexistente ou palavra-passe errada. O job deve passar antes de integrar alterações. A emissão após uma palavra-passe válida e a comparação com um hash ainda exigem uma conta de teste com hash real.
+O job **PS-01 — Autenticação** em [`.github/workflows/seguranca.yml`](../../.github/workflows/seguranca.yml) executa `npm test -- --test-name-pattern="PS-01"`. Os testes em [`test/policies/ps-01.test.js`](../../test/policies/ps-01.test.js) verificam a emissão após uma palavra-passe válida, a rejeição de logins sem palavra-passe e a resposta genérica para email inexistente ou palavra-passe errada.
 
 ## Situação observada
 
-A rota atual procura a conta pelo email e emite o token sem verificar uma palavra-passe. Os hashes do conjunto de dados em memória são exemplos fictícios. O teste de carregamento existente não demonstra o cumprimento desta política.
+A rota compara a palavra-passe com um hash scrypt antes de emitir o token. O conjunto de dados em memória contém hashes de teste válidos.
 
 ## Responsabilidades e aprovação
 
