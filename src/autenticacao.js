@@ -5,14 +5,17 @@ const db = require("./db");
 // Confirma que o pedido traz um token válido e coloca o utilizador em req.utilizador.
 function autenticar(req, res, next) {
   const cabecalho = req.headers.authorization || "";
-  const correspondencia = cabecalho.match(/^Bearer\s+(.+)$/i);
+  const token =
+    cabecalho.slice(0, 7).toLowerCase() === "bearer "
+      ? cabecalho.slice(7).trim()
+      : "";
 
-  if (!correspondencia) {
+  if (!token) {
     return res.status(401).json({ erro: "sem token" });
   }
 
   try {
-    const utilizador = jwt.verify(correspondencia[1], config.jwtSecret, {
+    const utilizador = jwt.verify(token, config.jwtSecret, {
       algorithms: ["HS256"],
     });
     const agora = Math.floor(Date.now() / 1000);
