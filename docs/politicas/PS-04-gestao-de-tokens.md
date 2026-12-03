@@ -2,7 +2,7 @@
 
 **Grupo:** mango67 · **Versão:** 0.1 · **Data:** 2026-10-31
 
-**Estado:** proposta documentada; implementação e testes específicos pendentes.
+**Estado:** validação de algoritmo, claims, duração máxima e conta existente implementadas e testadas; revogação e controlos operacionais pendentes.
 
 ## Âmbito
 
@@ -37,7 +37,7 @@ O job **PS-04 — Gestão de tokens** em [`.github/workflows/seguranca.yml`](../
 
 ## Situação observada e limite da proteção
 
-Os tokens atuais são emitidos com validade de duas horas e ainda não existe um mecanismo de revogação. O segredo passou a ser lido de `JWT_SECRET`, sem valor fixo, e o arranque com configuração ausente ou inválida é recusado e testado. A chamada de validação atual ainda não declara uma lista de algoritmos nem verifica a existência da conta ou os claims exigidos por esta política.
+Os tokens são emitidos com validade de 15 minutos. A validação permite apenas `HS256`, exige `sub`, `iat` e `exp` coerentes, limita a duração a 900 segundos e confirma a existência da conta. O segredo é lido de `JWT_SECRET`, sem valor fixo, e o arranque com configuração ausente ou inválida é recusado e testado. Ainda não existe um mecanismo de revogação.
 
 Um token roubado que ainda seja válido pode ser reutilizado até expirar ou ser revogado. Validar a assinatura não distingue o titular legítimo de quem copiou esse token.
 
