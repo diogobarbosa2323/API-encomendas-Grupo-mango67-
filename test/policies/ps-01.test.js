@@ -22,6 +22,20 @@ test("PS-01: email existente sem palavra-passe devolve 401 sem token", async () 
   assert.equal(typeof resposta.body?.token, "undefined");
 });
 
+test("PS-01: palavra-passe válida emite um token para o utilizador", async () => {
+  const resposta = await request("/auth/login", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      email: "ana@exemplo.pt",
+      password: "password-de-teste-ana",
+    }),
+  });
+
+  assert.equal(resposta.status, 200);
+  assert.equal(typeof resposta.body?.token, "string");
+});
+
 test("PS-01: email inexistente e palavra-passe errada recebem a mesma resposta", async () => {
   const inexistente = await request("/auth/login", {
     method: "POST",
