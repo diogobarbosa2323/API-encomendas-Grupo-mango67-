@@ -18,9 +18,9 @@ const encomendas = [
 function query(sql, parametros = []) {
   console.log("[SQL]", sql);
 
-  const idPedido = /id\s*=\s*\?/i.test(sql)
+  const idPedido = /WHERE\s+id\s*=\s*\?/i.test(sql)
     ? parametros[0]
-    : (sql.match(/id\s*=\s*'?(\d+)'?/) || [])[1];
+    : undefined;
   const tabela = sql.includes("encomendas") ? encomendas : utilizadores;
 
   if (idPedido !== undefined) {

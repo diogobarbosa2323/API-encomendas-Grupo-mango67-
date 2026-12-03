@@ -5,7 +5,7 @@ const db = require("./db");
 // Confirma que o pedido traz um token válido e coloca o utilizador em req.utilizador.
 async function autenticar(req, res, next) {
   const cabecalho = req.headers.authorization || "";
-  const token = cabecalho.replace("Bearer ", "");
+  const token = cabecalho.startsWith("Bearer ") ? cabecalho.slice(7) : "";
 
   if (!token) {
     return res.status(401).json({ erro: "sem token" });
@@ -21,6 +21,7 @@ async function autenticar(req, res, next) {
   const agora = Math.floor(Date.now() / 1000);
   if (
     !utilizador ||
+    typeof utilizador !== "object" ||
     !Number.isSafeInteger(utilizador.sub) ||
     utilizador.sub <= 0 ||
     !Number.isSafeInteger(utilizador.iat) ||
